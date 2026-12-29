@@ -4,7 +4,7 @@ Finds every heartbeat in an ECG recording and marks the ones that look unusual, 
 
 ![ECG Arrhythmia Detector screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/ecg-arrhythmia-detector/
+**Live demo:** https://ecg.aflah.xyz/
 
 ## Features
 

@@ -1,6 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ECG Arrhythmia Detector by Mohammed Aflah</title><meta name="description" content="Finds every beat in a heart recording and marks the unusual ones, in your browser. For learning only."><meta name="author" content="Mohammed Aflah"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23bfe5d0'/><path d='M1 18h8l2-4 2 4 3-14 4 22 3-8h8' stroke='%2310382d' stroke-width='2.6' fill='none' stroke-linejoin='round'/></svg>"><link rel="stylesheet" href="src/style.css"></head><body>
-<header><div><h1>ECG arrhythmia detector</h1><p>It finds each heartbeat and marks the ones that look unusual. <strong>For learning only.</strong> If you have chest pain, a racing heart or feel faint, get medical help now.</p></div><div id="pick" role="group" aria-label="Recordings"></div></header>
-<main><div id="paper"><canvas id="strip" role="img" aria-label="Heart recording with marked beats"></canvas><span id="mark">© Mohammed Aflah, support@aflah.xyz</span></div>
-<ul id="key"></ul><section id="read"><div><h2 id="verdict" role="status">Loading the model</h2><p id="truth"></p></div><div id="beat"></div></section></main>
-<section id="own"><h2>Open your own recording</h2><p>A text or CSV file with one voltage in millivolts per line. It stays on this device. It must be close to lead II, the view the model learned from.</p><label>Values per second <input id="rate" type="number" min="100" max="2000" value="360"></label><label class="file">Choose file<input id="file" type="file" accept=".csv,.txt"></label><p id="msg" role="status"></p></section>
-<section id="report"><h2>How good is it?</h2><p id="results"></p><table><thead><tr><th>Kind of beat</th><th>In the test</th><th>Found</th><th>Right when marked</th></tr></thead><tbody id="table"></tbody></table></section><footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer><script type="module" src="src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ECG Arrhythmia Detector by Mohammed Aflah</title>
+    <meta
+      name="description"
+      content="Finds every beat in a heart recording and marks the unusual ones, in your browser. For learning only."
+    />
+    <meta name="author" content="Mohammed Aflah" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23bfe5d0'/><path d='M1 18h8l2-4 2 4 3-14 4 22 3-8h8' stroke='%2310382d' stroke-width='2.6' fill='none' stroke-linejoin='round'/></svg>"
+    />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>ECG arrhythmia detector</h1>
+        <p>
+          It finds each heartbeat and marks the ones that look unusual. <strong>For learning only.</strong> If you have
+          chest pain, a racing heart or feel faint, get medical help now.
+        </p>
+      </div>
+      <div id="pick" role="group" aria-label="Recordings"></div>
+    </header>
+    <main>
+      <div id="paper">
+        <canvas id="strip" role="img" aria-label="Heart recording with marked beats"></canvas
+        ><span id="mark">© Mohammed Aflah, support@aflah.xyz</span>
+      </div>
+      <ul id="key"></ul>
+      <section id="read">
+        <div>
+          <h2 id="verdict" role="status">Loading the model</h2>
+          <p id="truth"></p>
+        </div>
+        <div id="beat"></div>
+      </section>
+    </main>
+    <section id="own">
+      <h2>Open your own recording</h2>
+      <p>
+        A text or CSV file with one voltage in millivolts per line. It stays on this device. It must be close to lead
+        II, the view the model learned from.
+      </p>
+      <label>Values per second <input id="rate" type="number" min="100" max="2000" value="360" /></label
+      ><label class="file">Choose file<input id="file" type="file" accept=".csv,.txt" /></label>
+      <p id="msg" role="status"></p>
+    </section>
+    <section id="report">
+      <h2>How good is it?</h2>
+      <p id="results"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Kind of beat</th>
+            <th>In the test</th>
+            <th>Found</th>
+            <th>Right when marked</th>
+          </tr>
+        </thead>
+        <tbody id="table"></tbody>
+      </table>
+    </section>
+    <footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

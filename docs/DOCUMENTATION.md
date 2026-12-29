@@ -8,7 +8,10 @@
 | `src/main.js` | The page and the ECG paper |
 | `model/` | Trained weights and test results |
 | `samples/` | Five 30-second strips, 360 values a second, 16-bit, in microvolts |
-| `training/train.py` | Training |
+| `training/download.sh` | Downloads both databases and checks their hashes |
+| `training/recordings.py` | Reads recordings and splits the people |
+| `training/train.py` | Trains the five designs and chooses one |
+| `training/comparison.json` | Validation results of every run |
 | `training/evaluate.mjs` | Tests the whole browser version on the database |
 | `test/ecg.test.js` | Tests |
 
@@ -18,20 +21,32 @@ Use a text or CSV file with one voltage in millivolts per line. If a line has se
 
 ## Training it yourself
 
-1. Download the [database](https://physionet.org/content/mitdb/1.0.0/) and unpack it.
-2. Run:
-
 ```bash
+sh training/download.sh
 pip install -r training/requirements.txt
-python training/train.py path/to/mitdb
-node training/evaluate.mjs path/to/mitdb
+for setup in old_inputs new_inputs old_inputs_more_patients new_inputs_more_patients wider_new_inputs_more_patients; do
+  python training/train.py $setup
+done
+python training/train.py choose
+node training/evaluate.mjs
 ```
 
-Training takes a few minutes without a graphics card.
+GitHub runs the training in `.github/workflows/train.yml`, one design per computer.
 
 ## How the data was split
 
-Whole recordings were kept together, so no person is in both training and test. The best pass was chosen on five validation recordings. An early version of the test included record 202, which PhysioNet says belongs to the same person as record 201. It was removed and the results measured again. The model did not change.
+| Use | People | Source |
+|---|---|---|
+| Training | 17 | Arrhythmia database |
+| Training | 62 | Supraventricular database |
+| Validation | 5 | Arrhythmia database |
+| Validation | 16 | Supraventricular database, every fifth recording |
+| Test | 21 | Arrhythmia database, the usual test set in research |
+
+Whole recordings were kept together, so no person is in both training and test. Record 202 is left out because PhysioNet says it belongs to the same person as record 201.
+
+The first version had already been scored on these 21 people, and its weak early row is why this work was done. So the test people were not used to choose anything, but the goal was not set blind.
+
 
 ## Support
 

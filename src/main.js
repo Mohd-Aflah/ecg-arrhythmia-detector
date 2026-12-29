@@ -207,6 +207,9 @@ NAME.forEach((n, k) => {
   s.style.fill = COLOR[k];
   $('key').append(el('li', s, n));
 });
+/** Beats of one kind in all test recordings, whether the page located them or not. */
+const total = (t, k) =>
+  Object.values(t.patients).reduce((sum, p) => sum + p.confusion[k].reduce((a, v) => a + v, 0) + p.missed[k], 0);
 try {
   model = await Model.load('model/');
   const { samples, browser: t } = model.info;
@@ -234,12 +237,14 @@ try {
       el(
         'tr',
         el('td', n),
-        el('td', (t.confusion[k].reduce((a, v) => a + v, 0) + t.missed[k]).toLocaleString('en')),
+        el('td', total(t, k).toLocaleString('en')),
         el('td', pct(t.found[k])),
-        el('td', pct(t.right_when_flagged[k])),
+        el('td', pct(t.right_when_marked[k])),
       ),
     ),
   );
+  $('change').textContent =
+    `Compared with the first version, this one finds more ventricular beats (${pct(t.found[2])}, up from ${pct(t.previous.found[2])}) and more early beats (${pct(t.found[1])}, up from ${pct(t.previous.found[1])}). The price is more false alarms: only ${pct(t.right_when_marked[1])} of its early marks are right, down from ${pct(t.previous.right_when_marked[1])}. Most early beats in the test come from one person, so that row could look very different with other people.`;
 } catch (e) {
   $('verdict').textContent = 'The model could not be loaded';
   $('truth').textContent = 'Reload the page. If you opened the file directly, start a local web server first.';

@@ -1,0 +1,60 @@
+name: Train
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: train-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        setup:
+          - old_inputs
+          - new_inputs
+          - old_inputs_more_patients
+          - new_inputs_more_patients
+          - wider_new_inputs_more_patients
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: sh training/download.sh
+      - run: |
+          pip install --only-binary :all: --require-hashes -r training/requirements.txt
+      - run: python training/train.py ${{ matrix.setup }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: run-${{ matrix.setup }}
+          path: training/runs
+  choose:
+    needs: compare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: sh training/download.sh
+      - run: |
+          pip install --only-binary :all: --require-hashes -r training/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: run-*
+          path: training/runs
+          merge-multiple: true
+      - run: python training/train.py choose
+      - name: Save the model and the comparison
+        run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git add model samples training/comparison.json
+          git commit -m "Save the trained model and the comparison"
+          git push

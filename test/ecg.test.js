@@ -65,7 +65,14 @@ test('files are read, and bad ones explained', () => {
 });
 test('wrong weights are rejected, and results add up', () => {
   assert.throws(() => new Model(info, weights.slice(1)));
-  const b = info.browser,
-    n = b.confusion.flat().reduce((a, v) => a + v, 0) + b.missed.reduce((a, v) => a + v, 0);
-  assert.ok(n <= b.beats && n > b.beats * 0.99);
+  const { patients, found, right_when_marked: right } = info.browser;
+  const all = Object.values(patients);
+  assert.equal(all.length, 21);
+  for (let k = 0; k < 3; k++) {
+    const sum = (pick) => all.reduce((a, p) => a + pick(p), 0);
+    const hits = sum((p) => p.confusion[k][k]);
+    const real = sum((p) => p.confusion[k][0] + p.confusion[k][1] + p.confusion[k][2] + p.missed[k]);
+    assert.ok(Math.abs(found[k] - hits / real) < 1e-9);
+    assert.ok(right[k] <= hits / sum((p) => p.confusion[0][k] + p.confusion[1][k] + p.confusion[2][k]) + 1e-9);
+  }
 });

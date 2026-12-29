@@ -14,6 +14,7 @@ Finds every heartbeat in an ECG recording and marks the ones that look unusual, 
 - Open your own recording as a text or CSV file
 - Runs on your device, so recordings are never uploaded
 - Full training code, with patients kept apart between training and testing
+- Compared five designs on validation patients before one test on 21 other people
 
 ## Run it
 
@@ -27,15 +28,31 @@ Then open the address it prints.
 
 ### Results
 
-Measured on 47,576 beats in 21 recordings from people who were not in the training set. The whole browser version was tested, including finding the beats. It found 99.8% of them.
+Measured on 47,576 beats in 21 recordings from people who were not used for training or for choosing settings. The whole browser version was tested, including finding the beats. It found 99.8% of them. Brackets hold 95% ranges, from drawing the 21 people again 10,000 times.
 
-| Kind of beat | In the test | Found | Right when marked |
-|---|---|---|---|
-| Normal | 42,198 | 97.2% | 95.4% |
-| Early, from above the ventricles | 1,782 | 26.9% | 39.7% |
-| From the ventricles | 3,589 | 75.2% | 82.2% |
+| Kind of beat | In the test | Found | First version | Right when marked | First version |
+|---|---|---|---|---|---|
+| Normal | 42,198 | 93.6% (89.6% to 97.0%) | 97.2% | 96.7% (91.2% to 99.8%) | 95.4% |
+| Early, from above the ventricles | 1,782 | 36.2% (28.1% to 79.4%) | 26.9% | 24.7% (4.4% to 53.6%) | 39.7% |
+| From the ventricles | 3,589 | 89.4% (73.0% to 98.4%) | 75.2% | 79.8% (57.4% to 91.6%) | 82.2% |
 
-**It misses most early beats from above the ventricles**, and about one ventricular beat in four. In the included recording "Many early beats" it gets most beats wrong. That recording is there to show the weakness.
+**It is better at some things and worse at others.** It finds clearly more ventricular beats and more early beats than the first version. But it also raises more false alarms: three in four of its early marks are wrong.
+
+**One person decides the early row.** Record 232 holds 1,382 of the 1,782 early beats. Without it, the model finds 67.2% of early beats (first version 54.5%) and 12.1% of its early marks are right (first version 23.1%). The recording "Many early beats" comes from this person and shows the weakness.
+
+### How the design was chosen
+
+Five designs were trained three times each and compared on 21 validation people. The score is the average F1 over the three kinds of beat and two databases:
+
+| Design | Average | Each run |
+|---|---|---|
+| First version: one curve, three timing numbers | 0.569 | 0.602 0.561 0.543 |
+| Two curves, seven timing numbers | 0.714 | 0.717 0.719 0.707 |
+| First version, 62 more people | 0.712 | 0.726 0.703 0.708 |
+| New inputs, 62 more people | 0.791 | 0.774 0.788 0.810 |
+| New inputs, 62 more people, larger network | 0.812 | 0.810 0.822 0.804 |
+
+The last one was chosen before the test people were scored. Its gain was much smaller on them than on the validation people. Nothing was changed after seeing the test result.
 
 ## Test it
 
@@ -43,18 +60,18 @@ Measured on 47,576 beats in 21 recordings from people who were not in the traini
 npm test
 ```
 
-The tests compare the browser model with PyTorch beat by beat, check beat finding against the doctors' marks, and check odd input such as a flat line.
+The tests compare the browser model with PyTorch beat by beat, check beat finding against the doctors' marks, recompute the reported results, and check odd input such as a flat line.
 
 ## How it works
 
-`src/ecg.js` finds beats from how fast the line moves. For each beat, a small neural network of 5,671 numbers looks at the shape of the beat and at three timing ratios, such as whether it came sooner than usual.
+`src/ecg.js` finds beats from how fast the line moves. For each beat, a small neural network of 22,387 numbers looks at the shape of the beat, how that shape differs from its neighbours, and seven timing numbers, such as whether it came sooner than usual.
 
 More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
 - Not a medical device. If you have chest pain, a racing heart or feel faint, get medical help
-- It was trained and tuned on recordings from only 22 people, made between 1975 and 1979
+- It was trained and tuned on short recordings of 100 people
 - It expects lead II. Other leads, and most smartwatch files, may be misread
 - It does not name conditions such as atrial fibrillation or a heart attack
 - Recordings with a pacemaker were left out of training and testing
@@ -63,6 +80,7 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 ## Credits
 
 - Data: [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/), Moody and Mark, 2001, on PhysioNet, [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/). The five strips in `samples/` come from it
+- More training data: [MIT-BIH Supraventricular Arrhythmia Database](https://physionet.org/content/svdb/1.0.0/), Greenwald, 1990, on PhysioNet, Open Data Commons Attribution License 1.0
 - PhysioNet: Goldberger et al., Circulation 101(23), 2000
 
 ## Support

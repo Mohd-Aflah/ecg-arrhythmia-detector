@@ -1,9 +1,6 @@
 name: Train
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['training/*.py', 'training/*.txt', 'training/*.sh', '.github/workflows/train.yml']
 permissions:
   contents: read
 concurrency:
@@ -29,7 +26,7 @@ jobs:
           python-version: '3.13'
       - run: sh training/download.sh
       - run: |
-          pip install --only-binary :all: --extra-index-url https://download.pytorch.org/whl/cpu -r training/requirements.txt
+          pip install --only-binary :all: --require-hashes -r training/requirements.txt
       - run: python training/train.py ${{ matrix.setup }}
       - uses: actions/upload-artifact@v4
         with:
@@ -47,7 +44,7 @@ jobs:
           python-version: '3.13'
       - run: sh training/download.sh
       - run: |
-          pip install --only-binary :all: --extra-index-url https://download.pytorch.org/whl/cpu -r training/requirements.txt
+          pip install --only-binary :all: --require-hashes -r training/requirements.txt
       - uses: actions/download-artifact@v4
         with:
           pattern: run-*

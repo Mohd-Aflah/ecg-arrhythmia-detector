@@ -144,7 +144,7 @@ def choose():
     name = max(average, key=average.get)
     seed = max(runs[name], key=lambda run: run["f1"])["seed"]
     net = Net(SETUPS[name])
-    net.load_state_dict(torch.load(RUNS / f"{name}-{seed}.pt"))
+    net.load_state_dict(torch.load(RUNS / f"{name}-{seed}.pt", weights_only=True))
     comparison = {"chosen": name, "seed": seed, "average_f1": average, "runs": runs}
     (ROOT / "training" / "comparison.json").write_text(json.dumps(comparison, indent=1) + "\n")
     save(net.eval(), SETUPS[name])

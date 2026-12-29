@@ -31,7 +31,9 @@ python training/train.py choose
 node training/evaluate.mjs
 ```
 
-GitHub runs the training in `.github/workflows/train.yml`, one design per computer.
+`requirements.txt` lists exact files for Python 3.13 on Linux. On other systems, install `numpy` and `torch` instead.
+
+The Train workflow in `.github/workflows/train.yml` does the same on GitHub, one design per computer. Start it by hand.
 
 ## How the data was split
 

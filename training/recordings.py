@@ -84,7 +84,7 @@ def beats(signal, at):
     index = np.arange(len(x))
     low, high = np.maximum(0, index - 54), np.minimum(len(x), index + 55)
     level = x - (total[high] - total[low]) / (high - low)
-    padded = np.pad(level, (BEFORE, POINTS - BEFORE))
+    padded = np.pad(level, (BEFORE, POINTS))  # a mark may sit just after the last value
     shape = np.stack([padded[p : p + POINTS] for p in where])
     shape = shape / max(np.median(np.ptp(shape, 1)), 0.05)
 

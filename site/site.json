@@ -4,6 +4,7 @@
   "url": "https://ecg.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/ecg-arrhythmia-detector",
   "hue": 160,
+  "theme": "light",
   "note": "For learning only, not for diagnosis. Recordings stay on this device.",
   "packages": ".",
   "out": ".",

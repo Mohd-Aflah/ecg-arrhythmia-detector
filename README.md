@@ -40,9 +40,9 @@ Measured on 47,576 beats in 21 recordings from people who were not used for trai
 | Early, from above the ventricles | 1,782 | 36.2% (28.1% to 79.4%) | 26.9% | 24.7% (4.4% to 53.6%) | 39.7% |
 | From the ventricles | 3,589 | 89.4% (73.0% to 98.4%) | 75.2% | 79.8% (57.4% to 91.6%) | 82.2% |
 
-**It is better at some things and worse at others.** It finds clearly more ventricular beats and more early beats than the first version. But it also raises more false alarms: three in four of its early marks are wrong.
+**It is better at some things and worse at others.** It finds clearly more ventricular beats and more early beats than the first version. But it also raises more false alarms: three in four of its early marks are wrong. Both together (F1), early beats became slightly worse, from 0.321 to 0.294. The share of all beats sorted rightly fell too, from 92.9% to 91.2%.
 
-**One person decides the early row.** Record 232 holds 1,382 of the 1,782 early beats. Without it, the model finds 67.2% of early beats (first version 54.5%) and 12.1% of its early marks are right (first version 23.1%). The recording "Many early beats" comes from this person and shows the weakness.
+**One person decides the early row.** Record 232 holds 1,382 of the 1,782 early beats. Without it, the model finds 67.3% of early beats (first version 54.5%) and 12.1% of its early marks are right (first version 23.1%). The recording "Many early beats" comes from this person and shows the weakness.
 
 ### How the design was chosen
 

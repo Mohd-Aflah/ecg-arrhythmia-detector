@@ -276,8 +276,11 @@ try {
       ),
     ),
   );
+  /** F1 joins both shares of a kind of beat. The second number is the share of all beats that got the right name. */
+  const f1 = (v, k) => ((2 * v.found[k] * v.right_when_marked[k]) / (v.found[k] + v.right_when_marked[k])).toFixed(3);
+  const sorted = (v) => pct(NAME.reduce((a, _, k) => a + v.found[k] * total(t, k), 0) / NAME.reduce((a, _, k) => a + total(t, k), 0));
   $('change').textContent =
-    `Compared with the first version, this one finds more ventricular beats (${pct(t.found[2])}, up from ${pct(t.previous.found[2])}) and more early beats (${pct(t.found[1])}, up from ${pct(t.previous.found[1])}). The price is more false alarms: only ${pct(t.right_when_marked[1])} of its early marks are right, down from ${pct(t.previous.right_when_marked[1])}. Most early beats in the test come from one person, so that row could look very different with other people.`;
+    `Compared with the first version, this one finds more ventricular beats (${pct(t.found[2])}, up from ${pct(t.previous.found[2])}) and more early beats (${pct(t.found[1])}, up from ${pct(t.previous.found[1])}). The price is more false alarms: only ${pct(t.right_when_marked[1])} of its early marks are right, down from ${pct(t.previous.right_when_marked[1])}. Both together (F1), early beats became slightly worse, from ${f1(t.previous, 1)} to ${f1(t, 1)}, and the share of all beats sorted rightly fell from ${sorted(t.previous)} to ${sorted(t)}. Most early beats in the test come from one person, so that row could look very different with other people.`;
   const DESIGN = {
     old_inputs: 'First version: one curve, three timing numbers',
     new_inputs: 'Two curves, seven timing numbers',

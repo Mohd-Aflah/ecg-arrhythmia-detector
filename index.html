@@ -2,71 +2,145 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ECG Arrhythmia Detector by Mohammed Aflah</title>
-    <meta
-      name="description"
-      content="Finds every beat in a heart recording and marks the unusual ones, in your browser. For learning only."
-    />
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23bfe5d0'/><path d='M1 18h8l2-4 2 4 3-14 4 22 3-8h8' stroke='%2310382d' stroke-width='2.6' fill='none' stroke-linejoin='round'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>ECG Arrhythmia Detector</title>
+<meta name="description" content="A small neural network that finds every heartbeat in an ECG recording and marks the unusual ones, tested on 21 other people. For learning only.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://ecg.aflah.xyz/">
+<meta property="og:title" content="ECG Arrhythmia Detector"><meta property="og:description" content="A small neural network that finds every heartbeat in an ECG recording and marks the unusual ones, tested on 21 other people. For learning only."><meta property="og:image" content="https://ecg.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:160}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<script src="./kit/kit.js" data-views="recording results people designs"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="src/style.css" />
   </head>
-  <body>
-    <header>
-      <div>
-        <h1>ECG arrhythmia detector</h1>
-        <p>
-          It finds each heartbeat and marks the ones that look unusual. <strong>For learning only.</strong> If you have
-          chest pain, a racing heart or feel faint, get medical help now.
-        </p>
-      </div>
-      <div id="pick" role="group" aria-label="Recordings"></div>
-    </header>
-    <main>
-      <div id="paper">
-        <canvas id="strip" role="img" aria-label="Heart recording with marked beats"></canvas
-        ><span id="mark">© Mohammed Aflah, support@aflah.xyz</span>
-      </div>
-      <ul id="key"></ul>
-      <section id="read">
-        <div>
-          <h2 id="verdict" role="status">Loading the model</h2>
-          <p id="truth"></p>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> ECG Arrhythmia Detector</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> ECG Arrhythmia Detector</a>
+  <nav aria-label="Main">
+    <div><p>Read</p><a href="./#recording" data-for="recording"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></svg> Recording</a></div>
+    <div><p>Evidence</p><a href="./#results" data-for="results"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Test results</a><a href="./#people" data-for="people"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg> Each test person</a><a href="./#designs" data-for="designs"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Designs compared</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/ecg-arrhythmia-detector"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>For learning only, not for diagnosis. Recordings stay on this device.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="recording" class="stack">
+        <header class="head">
+          <h1>Recording</h1>
+          <p>
+            It finds each heartbeat and marks the ones that look unusual. <strong>For learning only.</strong> If you have
+            chest pain, a racing heart or feel faint, get medical help now.
+          </p>
+        </header>
+        <div id="pick" class="row" role="group" aria-label="Recordings"></div>
+        <div class="panel sheet">
+          <div id="paper">
+            <canvas id="strip" role="img" aria-label="Heart recording with marked beats"></canvas>
+          </div>
+          <div class="under">
+            <ul id="key"></ul>
+            <span id="mark">© Mohammed Aflah, support@aflah.xyz</span>
+          </div>
         </div>
-        <div id="beat"></div>
+        <div class="cols">
+          <section class="panel">
+            <h2 id="verdict" role="status">Loading the model</h2>
+            <p id="truth"></p>
+          </section>
+          <section class="panel" id="beat" aria-label="Chosen beat"></section>
+          <section class="panel stack" id="own">
+            <div>
+              <h2>Open your own recording</h2>
+              <p class="quiet">
+                A text or CSV file with one voltage in millivolts per line. It stays on this device. It must be close to
+                lead II, the view the model learned from.
+              </p>
+            </div>
+            <div class="row">
+              <label>Values per second <input id="rate" type="number" min="100" max="2000" value="360" /></label>
+              <label class="btn file">Choose file<input id="file" type="file" accept=".csv,.txt" /></label>
+            </div>
+            <p id="msg" role="status"></p>
+          </section>
+        </div>
+      </section>
+      <section data-view="results" class="stack">
+        <header class="head">
+          <h1>Test results</h1>
+          <p id="summary"></p>
+        </header>
+        <section class="panel scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Kind of beat</th>
+                <th scope="col">In the test</th>
+                <th scope="col">Found</th>
+                <th scope="col">Right when marked</th>
+              </tr>
+            </thead>
+            <tbody id="table"></tbody>
+          </table>
+        </section>
+        <p class="quiet small">The line shows the 95% range, from drawing the 21 people again 10,000 times. The ring shows the first version of the model.</p>
+        <p class="note" id="change"></p>
+      </section>
+      <section data-view="people" class="stack">
+        <header class="head">
+          <h1>Each test person</h1>
+          <p>An average hides people the model fails on. These are the beats of every test recording, and how many of each kind were found and named correctly.</p>
+        </header>
+        <section class="panel scroll">
+          <table class="people">
+            <thead>
+              <tr>
+                <th scope="col">Recording</th>
+                <th scope="col">Normal beats found</th>
+                <th scope="col">Early beats found</th>
+                <th scope="col">Ventricular beats found</th>
+              </tr>
+            </thead>
+            <tbody id="persons"></tbody>
+          </table>
+        </section>
+        <p class="note">Recording 232 holds 1,382 of the 1,782 early beats in the test, so this one person decides that row of the result.</p>
+      </section>
+      <section data-view="designs" class="stack">
+        <header class="head">
+          <h1>Designs compared</h1>
+          <p>
+            Five designs were trained three times each and scored on 21 validation people. The best average was chosen
+            before the test people were looked at.
+          </p>
+        </header>
+        <section class="panel scroll">
+          <table class="designs">
+            <thead>
+              <tr>
+                <th scope="col">Design</th>
+                <th scope="col">Average F1 of three runs, each run as a dot</th>
+              </tr>
+            </thead>
+            <tbody id="compared"></tbody>
+          </table>
+        </section>
+        <p class="note">
+          The gain was much smaller on the test people than on the validation people. Nothing was changed after seeing the
+          test result.
+        </p>
       </section>
     </main>
-    <section id="own">
-      <h2>Open your own recording</h2>
-      <p>
-        A text or CSV file with one voltage in millivolts per line. It stays on this device. It must be close to lead
-        II, the view the model learned from.
-      </p>
-      <label>Values per second <input id="rate" type="number" min="100" max="2000" value="360" /></label
-      ><label class="file">Choose file<input id="file" type="file" accept=".csv,.txt" /></label>
-      <p id="msg" role="status"></p>
-    </section>
-    <section id="report">
-      <h2>How good is it?</h2>
-      <p id="results"></p>
-      <table>
-        <thead>
-          <tr>
-            <th>Kind of beat</th>
-            <th>In the test</th>
-            <th>Found</th>
-            <th>Right when marked</th>
-          </tr>
-        </thead>
-        <tbody id="table"></tbody>
-      </table>
-      <p id="change"></p>
-    </section>
-    <footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>

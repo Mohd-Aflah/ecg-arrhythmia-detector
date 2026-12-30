@@ -1,0 +1,22 @@
+{
+  "name": "ECG Arrhythmia Detector",
+  "description": "A small neural network that finds every heartbeat in an ECG recording and marks the unusual ones, tested on 21 other people. For learning only.",
+  "url": "https://ecg.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/ecg-arrhythmia-detector",
+  "hue": 160,
+  "note": "For learning only, not for diagnosis. Recordings stay on this device.",
+  "packages": ".",
+  "out": ".",
+  "index": "index.html",
+  "nav": [
+    { "name": "Read", "items": [{ "label": "Recording", "icon": "heart", "view": "recording" }] },
+    { "name": "Evidence", "items": [{ "label": "Test results", "icon": "target", "view": "results" }, { "label": "Each test person", "icon": "users", "view": "people" }, { "label": "Designs compared", "icon": "compare", "view": "designs" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the detector does and how it reads one beat.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "results", "title": "Run it and results", "lead": "Start it on your computer, and what 47,576 test beats say about it.", "parts": [["README.md", "Run it"]] },
+    { "slug": "data", "title": "Data", "lead": "Which people were used for training, for choosing and for the one test, and how to open your own file.", "parts": [["docs/DOCUMENTATION.md", "How the data was split"], ["docs/DOCUMENTATION.md", "Opening your own recording"]] },
+    { "slug": "training", "title": "Training and code", "lead": "Train the five designs again, and where everything is.", "parts": [["docs/DOCUMENTATION.md", "Training it yourself"], ["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits", "lead": "What it must not be used for, and where it goes wrong.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

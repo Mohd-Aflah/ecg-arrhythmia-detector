@@ -2,9 +2,13 @@
 
 Finds every heartbeat in an ECG recording and marks the ones that look unusual, drawn on real ECG paper in your browser. For learning only, not for diagnosis.
 
-![ECG Arrhythmia Detector screenshot](docs/screenshot.png)
+![A recording with every beat marked](docs/pictures/recording.png)
 
-**Live demo:** https://ecg.aflah.xyz/
+**Live:** https://ecg.aflah.xyz/ · **Documentation:** https://ecg.aflah.xyz/documentation/
+
+| Every test person on their own | Five designs compared, dark theme | Documentation in the site |
+|---|---|---|
+| ![Every test person on their own](docs/pictures/people.png) | ![Five designs compared, dark theme](docs/pictures/designs-dark.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -64,9 +68,9 @@ The tests compare the browser model with PyTorch beat by beat, check beat findin
 
 ## How it works
 
-`src/ecg.js` finds beats from how fast the line moves. For each beat, a small neural network of 22,387 numbers looks at the shape of the beat, how that shape differs from its neighbours, and seven timing numbers, such as whether it came sooner than usual.
+![Architecture of ECG Arrhythmia Detector](docs/architecture.svg)
 
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
+`src/ecg.js` finds beats from how fast the line moves. For each beat, a small neural network of 22,387 numbers looks at the shape of the beat, how that shape differs from its neighbours, and seven timing numbers, such as whether it came sooner than usual.
 
 ## Limits
 
@@ -77,8 +81,21 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - Recordings with a pacemaker were left out of training and testing
 - Record 202 was left out of the test, because it comes from the same person as record 201 in the training set
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://ecg.aflah.xyz/documentation/overview/) | What the detector does and how it reads one beat. |
+| [Run it and results](https://ecg.aflah.xyz/documentation/results/) | Start it on your computer, and what 47,576 test beats say about it. |
+| [Data](https://ecg.aflah.xyz/documentation/data/) | Which people were used for training, for choosing and for the one test, and how to open your own file. |
+| [Training and code](https://ecg.aflah.xyz/documentation/training/) | Train the five designs again, and where everything is. |
+| [Limits](https://ecg.aflah.xyz/documentation/limits/) | What it must not be used for, and where it goes wrong. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - Data: [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/), Moody and Mark, 2001, on PhysioNet, [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/). The five strips in `samples/` come from it
 - More training data: [MIT-BIH Supraventricular Arrhythmia Database](https://physionet.org/content/svdb/1.0.0/), Greenwald, 1990, on PhysioNet, Open Data Commons Attribution License 1.0
 - PhysioNet: Goldberger et al., Circulation 101(23), 2000

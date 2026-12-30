@@ -1,1 +1,16 @@
-{"name":"ecg-arrhythmia-detector","version":"1.0.0","type":"module","license":"MIT","author":"Mohammed Aflah <support@aflah.xyz>","scripts":{"start":"npx serve .","test":"node --test"}}
+{
+  "name": "ecg-arrhythmia-detector",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mohammed Aflah <support@aflah.xyz>",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test",
+    "site": "node site/build.mjs"
+  },
+  "private": true,
+  "devDependencies": {
+    "marked": "^18.4.5"
+  }
+}

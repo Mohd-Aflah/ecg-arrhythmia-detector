@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" style="--h:160">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | ECG Arrhythmia Detector</title>
+<meta name="description" content="Sorting heartbeats with 22,387 numbers: what a better validation score was worth on 21 new people.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://ecg.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | ECG Arrhythmia Detector"><meta property="og:description" content="Sorting heartbeats with 22,387 numbers: what a better validation score was worth on 21 new people."><meta property="og:image" content="https://ecg.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> ECG Arrhythmia Detector</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> ECG Arrhythmia Detector</a>
+  <nav aria-label="Main">
+    <div><p>Work</p><a href="../../" data-for="recording"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></svg> Recording</a></div>
+    <div><p>Evidence</p><a href="../../#results" data-for="results"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Test results</a><a href="../../#people" data-for="people"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg> Each test person</a><a href="../../#designs" data-for="designs"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Designs compared</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/ecg-arrhythmia-detector"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>For learning only, not for diagnosis. Recordings stay on this device.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../results/">Run it and results</a><a href="../data/">Data</a><a href="../training/">Training and code</a><a href="../paper/" aria-current="page">Research paper</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">Sorting heartbeats with 22,387 numbers: what a better validation score was worth on 21 new people.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>This report describes a small detector that finds the heartbeats in an ECG recording and sorts them into normal beats, early beats from above the ventricles, and beats from the ventricles. A first version found few early beats. The question was whether a second input curve, more timing numbers and more training patients would repair this. Five designs were trained three times each and compared on 21 validation people. The mean F1 score rose from 0.569 to 0.812. The chosen design was then scored once on 47,576 beats of 21 other people, with beat finding included. It found more ventricular beats than the first version (89.4% against 75.2%) and more early beats (36.2% against 26.9%). But its early marks were right less often (24.7% against 39.7%), and it marked more normal beats wrongly. The large gain on the validation people did not carry over in full. One test person holds 1,382 of the 1,782 early beats, which makes the early figures very uncertain. The network runs in the browser in plain JavaScript. It is for learning only.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>A long ECG recording holds thousands of beats, and only a few of them may be unusual. A program that sorts beats can save reading time, but only if it works on people it has never seen. The electrical signal differs a lot between people. A test that mixes beats of one person into both training and testing looks far better than real use would be.</p>
+<p>This work asks:</p>
+<ol>
+<li>Which of three changes helps a small beat classifier: richer inputs, more patients, or a wider network?</li>
+<li>How much of the gain on validation people is left on new people?</li>
+</ol>
+<p>The parts are known: beat shapes, times between beats, a small convolutional network and a split between patients. What this project adds is the full account. All fifteen training runs are recorded. The error counts of every test person are published. The whole program is scored, including the step that finds the beats, and the new version is compared with the old one on the same people, also where it got worse.</p>
+
+<h2 id="related-work">Related work</h2>
+<p>The MIT-BIH Arrhythmia Database is the common test bed for this task [1, 2], and it is shared through PhysioNet [3]. De Chazal et al. proposed the split between patients that is used here, with features from the beat shape and the intervals between beats [4]. Luz et al. survey the methods for this task and the ways they are tested [5].</p>
+<p>Pan and Tompkins described the classic real-time method for finding beats from the slope of the signal [6]. The finder used here follows the same idea with its own simple rules.</p>
+<p>Neural networks for single beats include the patient-specific one-dimensional networks of Kiranyaz et al. [7], which learn from some beats of the patient under test. The present work never does that. Hannun et al. trained a much deeper network on a large private set of single-lead recordings and compared it with cardiologists [8].</p>
+
+<h2 id="data">Data</h2>
+<div class="scroll"><table><thead><tr><th>Use</th><th>People</th><th>Source</th></tr></thead><tbody><tr><td>Training</td><td>17</td><td>MIT-BIH Arrhythmia Database</td></tr><tr><td>Training</td><td>62</td><td>MIT-BIH Supraventricular Arrhythmia Database [9]</td></tr><tr><td>Validation</td><td>5</td><td>Arrhythmia Database</td></tr><tr><td>Validation</td><td>16</td><td>Supraventricular Database, every fifth recording</td></tr><tr><td>Test</td><td>21</td><td>Arrhythmia Database</td></tr></tbody></table></div>
+<p>Both databases are published on PhysioNet under the Open Data Commons Attribution License 1.0.</p>
+<p>Training used 40,135 beats without the second database and 188,121 beats with it. The test holds 42,198 normal beats, 1,782 early beats and 3,589 ventricular beats. Another 7 beats have other marks. They count when the finding of beats is scored, but not in the sorting.</p>
+<p>Whole recordings stay together. Four recordings with a pacemaker were left out. Record 202 was left out of the test because it belongs to the same person as record 201 in the training set.</p>
+<p><strong>Groups.</strong> Normal beats and bundle branch block beats form the first group. Early atrial and junctional beats form the second. Ventricular beats, ventricular escape beats and fusion beats form the third. Many papers keep fusion beats apart, so the third group here is not directly comparable with theirs.</p>
+<p><strong>Reading.</strong> The lead named MLII is used where present. Every signal is brought to 360 values a second.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>Finding beats.</strong> The signal is averaged to 180 values a second. The slope over five points is squared and averaged over 18 points, or 0.1 seconds. A peak counts as a beat when it reaches 0.38 times the usual peak height nearby and at least a small fixed level. Peaks closer than 0.25 seconds are joined. The beat is placed at the largest distance from the local average.</p>
+<p><strong>Inputs for one beat.</strong></p>
+<ul>
+<li>Curve 1: 128 points at 180 a second around the beat, with slow drift removed, divided by the median beat height of the recording.</li>
+<li>Curve 2: curve 1 minus the average curve of up to 32 beats before and 32 beats after it.</li>
+<li>Seven timing numbers. Let g be the gap before the beat, n the gap after it, and u the median of about 20 gaps nearby:</li>
+</ul>
+<pre><code>g / u,  n / u,  g / n,  g / (median of about 64 gaps),
+g in seconds,  (gap before g) / u,  1 + median(|gap - u|) / u
+</code></pre>
+<p>Each timing number is cut to the range from 0 to 3, and 1 is subtracted. The old inputs are curve 1 and the first three timing numbers only.</p>
+<p><strong>Network.</strong> Four one-dimensional convolutions with kernels of 7, 5, 5 and 5, each followed by a ReLU and a maximum over 2 points. A linear layer reduces the result to a short list. The timing numbers, multiplied by 4, join there. Two more linear layers give three scores. The chosen network is twice as wide as the basic one and has 22,387 numbers.</p>
+<p><strong>Training.</strong> The loss is cross entropy. Each group is weighted by the square root of (all beats / beats in the group), and the weights are divided by their mean. The optimiser is AdamW [10] with weight decay 0.02 and a one-cycle learning rate with a peak of 0.003. There are 12 passes with batches of 128. Dropout is 0.4. The curves are shifted by up to 3 points, scaled by a factor from 0.8 to 1.2 and given small noise, and the timing numbers get small noise too.</p>
+
+<h2 id="experiments">Experiments</h2>
+<p><strong>Choosing the design.</strong> Each of the five designs was trained with seeds 1, 2 and 3. After every pass the F1 score was computed for each group:</p>
+<pre><code>found = right marks of the group / beats of the group
+right = right marks of the group / all marks of the group
+F1    = 2 * found * right / (found + right)
+</code></pre>
+<p>The score of a run is the mean F1 of the three groups, computed for each database apart and then averaged. The best pass of each run is kept. The design with the best mean over three seeds wins, and its best seed is used.</p>
+<p><strong>Final test.</strong> The browser version finds the beats itself and then sorts them. A found beat matches a mark of the doctors when they are at most 0.15 seconds apart. A missed beat counts as not found in its group.</p>
+<p><strong>Uncertainty.</strong> Beats of one person are alike, so the 21 people are drawn again with replacement 10,000 times, not the beats [11]. The 2.5 and 97.5 percent points are given as 95% ranges.</p>
+<p><strong>Blindness.</strong> The test people were not used to choose anything in this round. But the first version had already been scored on them, and its weak early row was the reason for this work. The goal was therefore not set blind.</p>
+<p><strong>Simple baseline.</strong> Marking every beat as normal would be right for 88.7% of the sorted beats (42,198 of 47,569) and would find no unusual beat at all.</p>
+
+<h2 id="results">Results</h2>
+<p><strong>Validation, mean F1</strong></p>
+<div class="scroll"><table><thead><tr><th>Design</th><th>Mean</th><th>Seeds 1, 2, 3</th></tr></thead><tbody><tr><td>Old inputs</td><td>0.569</td><td>0.602, 0.561, 0.543</td></tr><tr><td>New inputs</td><td>0.714</td><td>0.717, 0.719, 0.707</td></tr><tr><td>Old inputs, 62 more people</td><td>0.712</td><td>0.726, 0.703, 0.708</td></tr><tr><td>New inputs, 62 more people</td><td>0.791</td><td>0.774, 0.788, 0.810</td></tr><tr><td>New inputs, 62 more people, twice as wide</td><td>0.812</td><td>0.810, 0.822, 0.804</td></tr></tbody></table></div>
+<p><span class="" style="display:block"><img src="../img/designs-dark.png" alt="The five designs compared, as the site shows them" loading="lazy"></span></p>
+<p><strong>Test, 21 people.</strong> The beat finder found 99.8% of the beats, and 0.5% of its beats do not exist.</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Found</th><th>95% range</th><th>First version</th></tr></thead><tbody><tr><td>Normal</td><td>93.6%</td><td>89.6 to 97.0%</td><td>97.2%</td></tr><tr><td>Early</td><td>36.2%</td><td>28.1 to 79.4%</td><td>26.9%</td></tr><tr><td>Ventricular</td><td>89.4%</td><td>73.0 to 98.4%</td><td>75.2%</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Right when marked</th><th>95% range</th><th>First version</th></tr></thead><tbody><tr><td>Normal</td><td>96.7%</td><td>91.2 to 99.8%</td><td>95.4%</td></tr><tr><td>Early</td><td>24.7%</td><td>4.4 to 53.6%</td><td>39.7%</td></tr><tr><td>Ventricular</td><td>79.8%</td><td>57.4 to 91.6%</td><td>82.2%</td></tr></tbody></table></div>
+<p><strong>Change from the first version, in points, on the same people</strong></p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Found, 95% range of the change</th><th>Right when marked, 95% range of the change</th></tr></thead><tbody><tr><td>Normal</td><td>-6.5 to -1.3</td><td>+0.4 to +2.4</td></tr><tr><td>Early</td><td>+7.1 to +25.0</td><td>-24.6 to -2.3</td></tr><tr><td>Ventricular</td><td>+4.1 to +24.3</td><td>-13.4 to +6.7</td></tr></tbody></table></div>
+<p><strong>One F1 per group.</strong> Computed for this report from the published counts, F1 on the test people is 0.951 for normal, 0.294 for early and 0.844 for ventricular beats. The first version had 0.963, 0.321 and 0.785. The share of all beats sorted rightly fell from 92.9% to 91.2%.</p>
+<p><strong>One person.</strong> Record 232 holds 1,382 of the 1,782 early beats, and 985 of them were marked normal. Without that record the network finds 67.3% of the early beats, and 12.1% of its early marks are right. For the first version the same figures are 54.5% and 23.1%.</p>
+<p><strong>Where false early marks come from.</strong> Record 219 alone gives 613 normal beats marked early, and record 222 gives 380.</p>
+<p><span class="" style="display:block"><img src="../img/people.png" alt="Every test person on their own" loading="lazy"></span></p>
+
+<h2 id="discussion">Discussion</h2>
+<p>On the validation people both changes helped by themselves, new inputs and more patients, and together they helped more. The extra width gave a small further gain, and the runs overlap: the best run of the narrower network (0.810) is as good as the middle run of the wider one.</p>
+<p>On the test people the picture is mixed. The ventricular group improved clearly in what is found, and its F1 rose. The early group shows a trade: more beats found, many more false marks, and a slightly lower F1. Overall accuracy fell. Someone who looks only at the share found would call this progress. Someone who has to check each early mark would not.</p>
+<p>Two causes are likely, but neither was tested. The added patients come from a database made for supraventricular arrhythmias, so the network may have learned to expect early beats. And the same validation people were used to pick the pass, the design and the seed, so their score is too friendly.</p>
+<p>The wide ranges are a result in themselves. With 21 people, and most early beats in one of them, a single early figure says little. Any work that reports one number for this group on this test set has the same problem.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>21 test people from one database.</li>
+<li>The early group rests on record 232 for most of its beats.</li>
+<li>Early versions of the model had been scored on the same test people.</li>
+<li>Pacemaker recordings were left out, so the behaviour on them is unknown.</li>
+<li>Only lead II was considered. Other leads and smartwatch files may be misread.</li>
+<li>The detector does not name conditions such as atrial fibrillation or a heart attack.</li>
+<li>The results of the first version are stored as counts in <code>training/previous.json</code>. The weights that gave them are not among the current files, so that row cannot be recomputed from them.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p>This is not a medical device. Anyone with chest pain, a racing heart or a feeling of faintness needs medical help and not a web page. Missed beats and false marks are both common, as the tables show, and the site says so.</p>
+<p>Recordings opened on the site are read on the visitor&#39;s own device and are not uploaded. The databases are public and carry no names. The five sample strips were chosen by what the doctors had marked, before any model was looked at.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p><code>npm test</code> compares the browser network with the recorded PyTorch scores beat by beat, and recomputes the reported shares from the counts of each person.</p>
+<p>To repeat the training on Linux with Python 3.13:</p>
+<pre><code>sh training/download.sh
+pip install -r training/requirements.txt
+python training/train.py old_inputs        (and the other four designs)
+python training/train.py choose
+node training/evaluate.mjs
+</code></pre>
+<p>The download script checks every file against the hashes of PhysioNet. The package versions are pinned with hashes. The workflow <code>.github/workflows/train.yml</code> does the training and the choice on GitHub. The test is started by hand afterwards. Validation results of the best pass of all fifteen runs are in <code>training/comparison.json</code>. The scores of the other passes were printed but not saved.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>G. B. Moody, R. G. Mark. The impact of the MIT-BIH Arrhythmia Database. IEEE Engineering in Medicine and Biology Magazine 20(3), 45-50, 2001. <a href="https://doi.org/10.1109/51.932724">https://doi.org/10.1109/51.932724</a></li>
+<li>G. Moody, R. Mark. MIT-BIH Arrhythmia Database. PhysioNet, 2005. <a href="https://doi.org/10.13026/C2F305">https://doi.org/10.13026/C2F305</a></li>
+<li>A. L. Goldberger et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 101(23), 2000. <a href="https://doi.org/10.1161/01.CIR.101.23.e215">https://doi.org/10.1161/01.CIR.101.23.e215</a></li>
+<li>P. de Chazal, M. O&#39;Dwyer, R. B. Reilly. Automatic Classification of Heartbeats Using ECG Morphology and Heartbeat Interval Features. IEEE Transactions on Biomedical Engineering 51(7), 1196-1206, 2004. <a href="https://doi.org/10.1109/TBME.2004.827359">https://doi.org/10.1109/TBME.2004.827359</a></li>
+<li>E. J. da S. Luz, W. R. Schwartz, G. Cámara-Chávez, D. Menotti. ECG-based heartbeat classification for arrhythmia detection: A survey. Computer Methods and Programs in Biomedicine 127, 144-164, 2016. <a href="https://doi.org/10.1016/j.cmpb.2015.12.008">https://doi.org/10.1016/j.cmpb.2015.12.008</a></li>
+<li>J. Pan, W. J. Tompkins. A Real-Time QRS Detection Algorithm. IEEE Transactions on Biomedical Engineering BME-32(3), 230-236, 1985. <a href="https://doi.org/10.1109/TBME.1985.325532">https://doi.org/10.1109/TBME.1985.325532</a></li>
+<li>S. Kiranyaz, T. Ince, M. Gabbouj. Real-Time Patient-Specific ECG Classification by 1-D Convolutional Neural Networks. IEEE Transactions on Biomedical Engineering 63(3), 664-675, 2016. <a href="https://doi.org/10.1109/TBME.2015.2468589">https://doi.org/10.1109/TBME.2015.2468589</a></li>
+<li>A. Y. Hannun, P. Rajpurkar, M. Haghpanahi, G. H. Tison, C. Bourn, M. P. Turakhia, A. Y. Ng. Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network. Nature Medicine 25(1), 65-69, 2019. <a href="https://doi.org/10.1038/s41591-018-0268-3">https://doi.org/10.1038/s41591-018-0268-3</a></li>
+<li>S. D. Greenwald. The MIT-BIH Supraventricular Arrhythmia Database. PhysioNet, 1992. <a href="https://doi.org/10.13026/C2V30W">https://doi.org/10.13026/C2V30W</a></li>
+<li>I. Loshchilov, F. Hutter. Decoupled Weight Decay Regularization. 2017. <a href="https://arxiv.org/abs/1711.05101">https://arxiv.org/abs/1711.05101</a></li>
+<li>B. Efron. Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics 7(1), 1-26, 1979. <a href="https://doi.org/10.1214/aos/1176344552">https://doi.org/10.1214/aos/1176344552</a></li>
+</ol>
+
+<p class="next"><a href="../training/">Back: Training and code</a><a href="../limits/">Next: Limits</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

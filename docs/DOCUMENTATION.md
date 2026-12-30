@@ -7,6 +7,7 @@
 | `src/ecg.js` | Beat finding, preparation, the network and file reading |
 | `src/main.js` | The page: the ECG paper, the results, the test people and the designs |
 | `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `kit/` | Shared frame, typeface and icons |
 | `model/` | Trained weights and test results |
 | `samples/` | Five 30-second strips, 360 values a second, 16-bit, in microvolts |

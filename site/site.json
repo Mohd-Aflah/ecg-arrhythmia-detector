@@ -17,6 +17,7 @@
     { "slug": "results", "title": "Run it and results", "lead": "Start it on your computer, and what 47,576 test beats say about it.", "parts": [["README.md", "Run it"]] },
     { "slug": "data", "title": "Data", "lead": "Which people were used for training, for choosing and for the one test, and how to open your own file.", "parts": [["docs/DOCUMENTATION.md", "How the data was split"], ["docs/DOCUMENTATION.md", "Opening your own recording"]] },
     { "slug": "training", "title": "Training and code", "lead": "Train the five designs again, and where everything is.", "parts": [["docs/DOCUMENTATION.md", "Training it yourself"], ["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "Sorting heartbeats with 22,387 numbers: what a better validation score was worth on 21 new people.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits", "lead": "What it must not be used for, and where it goes wrong.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }

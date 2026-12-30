@@ -4,7 +4,7 @@ Finds every heartbeat in an ECG recording and marks the ones that look unusual, 
 
 ![A recording with every beat marked](docs/pictures/recording.png)
 
-**Live:** https://ecg.aflah.xyz/ · **Documentation:** https://ecg.aflah.xyz/documentation/
+**Live:** https://ecg.aflah.xyz/ · **Documentation:** https://ecg.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | Every test person on their own | Five designs compared, dark theme | Documentation in the site |
 |---|---|---|
@@ -90,6 +90,7 @@ The tests compare the browser model with PyTorch beat by beat, check beat findin
 | [Data](https://ecg.aflah.xyz/documentation/data/) | Which people were used for training, for choosing and for the one test, and how to open your own file. |
 | [Training and code](https://ecg.aflah.xyz/documentation/training/) | Train the five designs again, and where everything is. |
 | [Limits](https://ecg.aflah.xyz/documentation/limits/) | What it must not be used for, and where it goes wrong. |
+| [Research paper](https://ecg.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

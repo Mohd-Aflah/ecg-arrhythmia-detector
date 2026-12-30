@@ -9,7 +9,7 @@
   "out": ".",
   "index": "index.html",
   "nav": [
-    { "name": "Read", "items": [{ "label": "Recording", "icon": "heart", "view": "recording" }] },
+    { "name": "Work", "items": [{ "label": "Recording", "icon": "heart", "view": "recording" }] },
     { "name": "Evidence", "items": [{ "label": "Test results", "icon": "target", "view": "results" }, { "label": "Each test person", "icon": "users", "view": "people" }, { "label": "Designs compared", "icon": "compare", "view": "designs" }] }
   ],
   "docs": [

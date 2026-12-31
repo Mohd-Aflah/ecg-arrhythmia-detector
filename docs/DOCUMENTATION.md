@@ -16,7 +16,7 @@
 | `training/train.py` | Trains the five designs and chooses one |
 | `training/comparison.json` | Validation results of every run |
 | `training/evaluate.mjs` | Tests the whole browser version on the database |
-| `test/ecg.test.js` | Tests |
+| `test/` | Tests |
 
 ## Opening your own recording
 
